@@ -1,16 +1,62 @@
-# React + Vite
+# Ambiance — Interactive Room Experience
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ambiance is an interactive room showcase built with React, focusing on **day/night ambiance** and **real-time lighting interaction**.  
+Instead of traditional product listings, this project highlights how lighting and atmosphere change the perception of a space.
 
-Currently, two official plugins are available:
+The main goal is to create a **minimal, black & white showroom experience** where users explore lighting naturally through interaction.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✨ Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Day / Night Mode**
+  - Switch between daylight and nighttime environments.
+  - Clean black & white design with no artificial color grading.
 
-## Expanding the ESLint configuration
+- **Lights On / Off Interaction**
+  - Lights can be turned on only at night.
+  - Smooth, real-time lighting feedback without visible image transitions.
+  - Images remain raw — no filters or overlays applied.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Room-Based Visual States**
+  - Each room has three dedicated visuals:
+    - Day
+    - Night
+    - Night with lights on
+  - All visuals are managed centrally via data configuration.
+
+- **Minimal UI Philosophy**
+  - No emojis, no heavy animations.
+  - Subtle motion used only to support realism.
+  - Focus on content and atmosphere.
+
+---
+
+## 🛠 Tech Stack
+
+- **React**
+- **React Router**
+- **Context API + Reducer** (global ambiance state)
+- **Framer Motion** (micro-interactions only)
+- **Vanilla CSS** (no UI framework)
+- **Vite**
+
+---
+
+## 🧠 Architecture Overview
+
+- **Single Source of Truth**
+  - All room visuals are defined in `src/data/rooms.js`.
+  - Components only react to the current `scene` state.
+
+- **State-Driven UI**
+  - `day`, `night`, `nightLights` scenes control the entire experience.
+  - UI never decides visuals — state does.
+
+- **Clean Component Responsibility**
+  - Data → `rooms.js`
+  - State → `AmbianceContext`
+  - UI → purely presentational components
+
+---
+https://ambiance-drab.vercel.app/
